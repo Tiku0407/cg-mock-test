@@ -3,10 +3,30 @@
 <style>body{font-family:system-ui,sans-serif;background:#0b1f3a;color:#fff;margin:0;padding:24px;text-align:center}
 h1{font-size:28px}.sub{color:#ffd27d;font-size:18px}
 a.btn{display:block;max-width:420px;margin:16px auto;padding:18px;background:#f97316;color:#fff;font-size:20px;font-weight:700;border-radius:14px;text-decoration:none}
-a.key{background:#fff;color:#0b1f3a}.note{color:#cbd5e1;font-size:15px;line-height:1.6}</style></head>
+a.key{background:#fff;color:#0b1f3a}.note{color:#cbd5e1;font-size:15px;line-height:1.6}.cd{max-width:420px;margin:16px auto;padding:18px;background:#132c52;border:2px solid #ffd27d;border-radius:14px;font-size:18px;line-height:1.6}.cd b{font-size:30px;letter-spacing:2px;color:#ffd27d}a.btn.locked{background:#475569;opacity:.65;pointer-events:none}</style></head>
 <body><h1>CG Exam Wala</h1><p class="sub">छत्तीसगढ़ आरक्षक GD — रोज़ FREE Live Test</p>
-<p class="note">सुबह 7 बजे और शाम 7 बजे — हर test 50 प्रश्न, 60 मिनट<br>Submit पर नाम के साथ तुरंत result • Answer key रात 9 बजे</p>
+<p class="note">सुबह 7–10 बजे और शाम 5–8 बजे window open — हर test 50 प्रश्न, 60 मिनट<br>Submit पर नाम के साथ तुरंत result • Answer key रात 8:05 बजे से</p><div class="cd" id="cdcard">🔒 अगला test जल्द खुलेगा…</div>
 <a class="btn" href="2026-12-20-subah-test.html">🌅 सुबह का Test (20 दिसंबर)</a>
 <p class="note">इस link को save कर लीजिए — रोज़ का test यहीं आएगा।</p>
 <a class="btn" style="background:#25D366;color:#fff" href="https://chat.whatsapp.com/JpDgNxeXIveBZ4YJq9NXQw?s=cl&p=a&iam=2">💬 WhatsApp Group Join करें — रोज़ FREE Live Test</a>
-</body></html>
+<script>
+var CD={subahOpen:Date.UTC(2026,11,20,1,30,0),subahClose:Date.UTC(2026,11,20,4,30,0),shaamOpen:Date.UTC(2026,11,20,11,30,0),shaamClose:Date.UTC(2026,11,20,14,30,0),nextOpen:Date.UTC(2026,11,21,1,30,0),subahTopic:"Level Check — सभी विषय",shaamTopic:"गणित Special"};
+function cdFmt(ms){var s=Math.max(0,Math.floor(ms/1000));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;function p(n){return (n<10?"0":"")+n}return p(h)+":"+p(m)+":"+p(x)}
+function cdState(now){
+ if(now<CD.subahOpen)return{mode:"locked-subah",target:CD.subahOpen,head:"🔒 सुबह का test सुबह 7:00 बजे खुलेगा",topic:CD.subahTopic};
+ if(now<CD.subahClose)return{mode:"live-subah",target:CD.subahClose,head:"✅ सुबह का test LIVE है — window बंद होने में बाकी",topic:CD.subahTopic};
+ if(now<CD.shaamOpen)return{mode:"locked-shaam",target:CD.shaamOpen,head:"🔒 शाम का test शाम 5:00 बजे खुलेगा",topic:CD.shaamTopic};
+ if(now<CD.shaamClose)return{mode:"live-shaam",target:CD.shaamClose,head:"✅ शाम का test LIVE है — window बंद होने में बाकी",topic:CD.shaamTopic};
+ return{mode:"closed",target:CD.nextOpen,head:"⏰ आज के दोनों test बंद हो गए — अगला test कल सुबह 7:00 बजे",topic:"Answer key रात 8:05 / 8:10 बजे इसी link पर"};
+}
+function cdTick(){
+ var now=Date.now(),st=cdState(now),el=document.getElementById("cdcard");
+ if(el)el.innerHTML=st.head+"<br><b>"+cdFmt(st.target-now)+"</b><br>विषय: "+st.topic+"<br>50 प्रश्न • 60 मिनट • समय पर ही शुरू होगा, window बंद होते ही auto-submit";
+ var btns=document.querySelectorAll("a.btn");
+ for(var i=0;i<btns.length;i++){var a=btns[i],href=a.getAttribute("href")||"";
+  if(href.indexOf("subah-test")>-1){if(now<CD.subahOpen){a.classList.add("locked");a.textContent="🔒 सुबह का Test — सुबह 7:00 बजे खुलेगा"}else if(now>=CD.subahClose){a.classList.add("locked");a.textContent="⏰ सुबह का Test बंद हो गया"}else{a.classList.remove("locked")}} 
+  if(href.indexOf("shaam-test")>-1){if(now<CD.shaamOpen){a.classList.add("locked");a.textContent="🔒 शाम का Test — शाम 5:00 बजे खुलेगा"}else if(now>=CD.shaamClose){a.classList.add("locked");a.textContent="⏰ शाम का Test बंद हो गया"}else{a.classList.remove("locked")}} 
+ }
+}
+cdTick();setInterval(cdTick,1000);
+</script></body></html>
