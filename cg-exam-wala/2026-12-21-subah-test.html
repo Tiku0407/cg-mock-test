@@ -44,7 +44,7 @@ footer{color:#dbe6ff;text-align:center;padding:20px;font-size:15px}
 <div id="startScreen">
 <h2>📝 Test शुरू करने से पहले</h2>
 <p>अपना नाम और मोबाइल नंबर भरिए।<br>Result आपके नाम के साथ आएगा।</p>
-<p><b>🕖 Test window: आज सुबह 7:00–10:00 बजे (3 घंटे)</b><br>इस बीच कभी भी शुरू करें — test 60 मिनट का रहेगा, लेकिन सुबह 10:00 बजे window बंद होते ही test अपने-आप Submit हो जाएगा।</p>
+<p><b>🕖 Test window: आज सुबह 9:50–दोपहर 1:00 बजे</b><br>इस बीच कभी भी शुरू करें — test 60 मिनट का रहेगा, लेकिन दोपहर 1:00 बजे window बंद होते ही test अपने-आप Submit हो जाएगा।</p>
 <label for="candName">आपका नाम *</label>
 <input id="candName" type="text" autocomplete="name" placeholder="जैसे: रमेश कुमार">
 <label for="candMobile">मोबाइल नंबर *</label>
@@ -69,8 +69,8 @@ const LABEL="21 Dec सुबह test";
 const TEST_ID="2026-12-21-subah";
 // Test window (IST): 17:00-20:00, 20 Dec 2026. UTC me 11:30-14:30.
 const WINDOW_OPEN=Date.UTC(2026,11,21,1,30,0);
-const WINDOW_CLOSE=Date.UTC(2026,11,21,4,30,0);
-function windowBlockMsg(){const now=Date.now();if(now<WINDOW_OPEN)return "⏳ Test आज सुबह 7:00 बजे शुरू होगा। Window सुबह 10:00 बजे तक open रहेगी।";if(now>=WINDOW_CLOSE)return "🔒 आज के सुबह test की window सुबह 10:00 बजे बंद हो गई है। Answer key रात 8:05 बजे इसी link पर आएगी।";return "";}
+const WINDOW_CLOSE=Date.UTC(2026,11,21,7,30,0);
+function windowBlockMsg(){const now=Date.now();if(now<WINDOW_OPEN)return "⏳ Test आज सुबह 7:00 बजे शुरू होगा। Window दोपहर 1:00 बजे तक open रहेगी।";if(now>=WINDOW_CLOSE)return "🔒 आज के सुबह test की window दोपहर 1:00 बजे बंद हो गई है। Answer key रात 8:05 बजे इसी link पर आएगी।";return "";}
 function refreshWindowState(){const msg=windowBlockMsg();const btn=document.getElementById("startBtn");const err=document.getElementById("startErr");if(msg&&!submitted){btn.disabled=true;btn.style.opacity="0.55";err.textContent=msg;err.style.display="block";}else if(!submitted){btn.disabled=false;btn.style.opacity="1";}}
 // Registration backend (Google Apps Script Web App) का URL यहाँ आएगा।
 // खाली रहने पर कुछ भी बाहर नहीं भेजा जाता — test पहले जैसा ही चलता है, कोई Registration No. नहीं दिखता।
