@@ -62,7 +62,7 @@ button.myanscopy{background:#0b1f3a}
 <input id="candMobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10 अंकों का नंबर">
 <div id="startErr"></div>
 <button class="big" id="startBtn" type="button">▶️ Test शुरू करें</button>
-<p>50 प्रश्न | 60 मिनट<br>Timer test शुरू करते ही चलेगा।<br><b>⚠️ एक मोबाइल नंबर से यह test सिर्फ़ एक बार दिया जा सकता है।</b></p>
+<p>50 प्रश्न | 60 मिनट<br>Timer test शुरू करते ही चलेगा।</p>
 </div>
 <div id="testArea">
 <div class="bar"><span>⏱ <span id="timer">60:00</span></span><span>उत्तर दिए: <span id="count">0</span>/50</span></div>
@@ -83,7 +83,16 @@ const WINDOW_CLOSE=Date.UTC(2026,11,30,7,0,0);
 function windowBlockMsg(){const now=Date.now();if(now<WINDOW_OPEN)return "⏳ दूसरा मौका आज सुबह 11:00 बजे शुरू होगा। Window दोपहर 12:30 बजे तक open रहेगी।";if(now>=WINDOW_CLOSE)return "🔒 दूसरे मौके की window दोपहर 12:30 बजे बंद हो गई है। Answer key रात 8:10 बजे इसी link पर आएगी।";return "";}
 function refreshWindowState(){const msg=windowBlockMsg();const btn=document.getElementById("startBtn");const err=document.getElementById("startErr");if(msg&&!submitted){btn.disabled=true;btn.style.opacity="0.55";err.textContent=msg;err.style.display="block";}else if(!submitted){btn.disabled=false;btn.style.opacity="1";}}
 const COLLECT_URL="https://script.google.com/macros/s/AKfycbzZx4dKGwGOAUxtXAfMLR-AVSiags7QCkkS5d4k4VMorcOpD4ivuccNedHXDskjhQB8-g/exec";
-
+let answers=new Array(DATA.length).fill(-1), submitted=false, remain=3600, tick=null;
+let candName="", candMobile="", regNo="", lastScore=null, lastPct=null;
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function bandFor(pct){
+  if(pct>=80)return{cls:'band-excellent',title:'🏆 Excellent! शानदार प्रदर्शन!',msg:'इसी तरह मेहनत करते रहिए, चयन दूर नहीं है।'};
+  if(pct>=60)return{cls:'band-good',title:'👏 बहुत बढ़िया! आप सही रास्ते पर हैं।',msg:'थोड़ी और मेहनत कीजिए, 80% का लक्ष्य रखिए।'};
+  if(pct>=40)return{cls:'band-try',title:'💪 अच्छा प्रयास!',msg:'रोज़ test दीजिए और कमज़ोर विषय पर ध्यान दीजिए, सुधार ज़रूर होगा।'};
+  return{cls:'band-start',title:'🌱 शुरुआत अच्छी है, हार मत मानिए!',msg:'रोज़ अभ्यास ही सफलता की कुंजी है — कल फिर test दीजिए।'};
+}
 function regSuffix(){return regNo?' (Reg. '+regNo+')':'';}
 function buildScoreLine(){return candName+regSuffix()+' — मेरा score: '+lastScore+'/50 ('+LABEL+') — CG Exam Wala';}
 function myAnswerLetter(a){return a>=0?'ABCD'[a]:'—';}
@@ -187,25 +196,10 @@ function startTest(){
   if(name.length<3){err.textContent='⚠️ कृपया अपना पूरा नाम लिखिए।';err.style.display='block';return;}
   if(!/^\d{10}$/.test(mobile)){err.textContent='⚠️ कृपया 10 अंकों का सही मोबाइल नंबर लिखिए।';err.style.display='block';return;}
   candName=name;candMobile=mobile;
-  const local=localAttempt(mobile);
-  if(local){showAlreadyAttempted(local.score,local.total);return;}
-  // Server (Sheet) से जाँच: वही mobile यह test पहले दे चुका है या नहीं।
-  // जवाब न आए (network/backend दिक्कत) तो test नहीं रुकता — local निशान फिर भी रहेगा।
-  checkingAttempt=true;
-  const sbtn=document.getElementById('startBtn');
-  sbtn.disabled=true;sbtn.style.opacity='0.55';sbtn.textContent='⏳ जाँच हो रही है...';
   err.style.display='none';
-  postCollectTimeout({action:'register',name:candName,mobile:candMobile,testId:TEST_ID},5000).then(data=>{
-    checkingAttempt=false;
-    applyRegistration(data);
-    if(data&&data.alreadyAttempted){
-      markLocalAttempt(data.score,data.total);
-      showAlreadyAttempted(data.score,data.total);
-      return;
-    }
-    sbtn.disabled=false;sbtn.style.opacity='1';sbtn.textContent='▶️ Test शुरू करें';
-    beginTest();
-  });
+  // Tiku ka faisla (30 Dec 2026): Start par koi backend jaanch nahi —
+  // jaisa pahle tha waisa hi, naam+mobile bharte hi test turant shuru.
+  beginTest();
 }
 function beginTest(){
   const wmsg=windowBlockMsg();
