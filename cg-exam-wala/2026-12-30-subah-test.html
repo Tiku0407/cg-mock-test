@@ -55,7 +55,7 @@ button.myanscopy{background:#0b1f3a}
 <div id="startScreen">
 <h2>📝 Test शुरू करने से पहले</h2>
 <p>अपना नाम और मोबाइल नंबर भरिए।<br>Result आपके नाम के साथ आएगा।</p>
-<p><b>🕚 Test window: आज सुबह 11:00–12:00 बजे (दूसरा मौका)</b><br>Login की दिक्कत के कारण यह दूसरा मौका दिया जा रहा है। 11:00 बजे शुरू करें — test 60 मिनट का रहेगा, लेकिन दोपहर 12:00 बजे window बंद होते ही test अपने-आप Submit हो जाएगा। जिन्होंने सुबह test दे दिया है, वे दोबारा नहीं दे पाएंगे।</b></p>
+<p><b>🕚 Test window: आज सुबह 11:00–12:30 बजे (दूसरा मौका)</b><br>Login की दिक्कत के कारण यह दूसरा मौका दिया जा रहा है। 11:00 बजे शुरू करें — test 60 मिनट का रहेगा, लेकिन दोपहर 12:30 बजे window बंद होते ही test अपने-आप Submit हो जाएगा। जिन्होंने सुबह test दे दिया है, वे दोबारा नहीं दे पाएंगे।</b></p>
 <label for="candName">आपका नाम *</label>
 <input id="candName" type="text" autocomplete="name" placeholder="जैसे: रमेश कुमार">
 <label for="candMobile">मोबाइल नंबर *</label>
@@ -79,8 +79,10 @@ const DATA=JSON.parse(decodeURIComponent(escape(atob("W3sibiI6IDEsICJzdWJqZWN0Ij
 const LABEL="30 Dec सुबह test";
 const TEST_ID="2026-12-30-subah";
 const WINDOW_OPEN=Date.UTC(2026,11,30,5,30,0);
-const WINDOW_CLOSE=Date.UTC(2026,11,30,6,30,0);
-function windowBlockMsg(){const now=Date.now();if(now<WINDOW_OPEN)return "⏳ दूसरा मौका आज सुबह 11:00 बजे शुरू होगा। Window दोपहर 12:00 बजे तक open रहेगी।";if(now>=WINDOW_CLOSE)return "🔒 दूसरे मौके की window दोपहर 12:00 बजे बंद हो गई है। Answer key रात 8:10 बजे इसी link पर आएगी।";return "";}
+const WINDOW_CLOSE=Date.UTC(2026,11,30,7,0,0);
+function windowBlockMsg(){const now=Date.now();if(now<WINDOW_OPEN)return "⏳ दूसरा मौका आज सुबह 11:00 बजे शुरू होगा। Window दोपहर 12:30 बजे तक open रहेगी।";if(now>=WINDOW_CLOSE)return "🔒 दूसरे मौके की window दोपहर 12:30 बजे बंद हो गई है। Answer key रात 8:10 बजे इसी link पर आएगी।";return "";}
+function refreshWindowState(){const msg=windowBlockMsg();const btn=document.getElementById("startBtn");const err=document.getElementById("startErr");if(msg&&!submitted){btn.disabled=true;btn.style.opacity="0.55";err.textContent=msg;err.style.display="block";}else if(!submitted){btn.disabled=false;btn.style.opacity="1";}}
+const COLLECT_URL="https://script.google.com/macros/s/AKfycbzZx4dKGwGOAUxtXAfMLR-AVSiags7QCkkS5d4k4VMorcOpD4ivuccNedHXDskjhQB8-g/exec";
 
 function regSuffix(){return regNo?' (Reg. '+regNo+')':'';}
 function buildScoreLine(){return candName+regSuffix()+' — मेरा score: '+lastScore+'/50 ('+LABEL+') — CG Exam Wala';}
